@@ -1,0 +1,30 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/my-bets.html" },
+    { "source": "/download", "destination": "/my-bets-standalone.html" }
+  ],
+  "headers": [
+    {
+      "source": "/download",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"my-bets.html\""
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
+        { "key": "Service-Worker-Allowed", "value": "/" }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
+  ]
+}

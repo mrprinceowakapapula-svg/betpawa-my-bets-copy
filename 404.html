@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Opening bet…</title>
+<script>
+  (function () {
+    var p = location.pathname;
+    var seg = p.split("/")[1];
+    var base = (seg && seg !== "s" && seg !== "share-betslip") ? "/" + seg + "/" : "/";
+    var m = p.match(/\/s\/([^\/]+)\/?$/);
+    if (m) {
+      location.replace(base + "my-bets.html?t=" + encodeURIComponent(decodeURIComponent(m[1])));
+    } else {
+      location.replace(base + "my-bets.html" + location.search);
+    }
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=my-bets.html"></noscript>
+</head>
+<body></body>
+</html>
